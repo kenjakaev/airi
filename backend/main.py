@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from backend.schemas import ChatRequest, ChatResponse
+from backend.routers import chat
 from backend.services import ChatService
 
 
@@ -30,6 +30,7 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+app.include_router(chat.router)
 
 
 @app.get("/")
@@ -41,33 +42,6 @@ async def root():
 async def health_check():
     return {"status": "healthy"}
 
-
-@app.get("/history")
-async def history_check():
-    return [
-        {
-            "user_id": user_id,
-            "conversation_id": conversation_id,
-            "messages": history,
-        }
-        for (user_id, conversation_id), history
-        in app.state.chat_service.conversations.items()
-    ]
-
-
-@app.post("/chat", response_model=ChatResponse)
-async def send_message(request: ChatRequest):
-    answer = app.state.chat_service.process_message(
-        request.user_id, 
-        request.conversation_id, 
-        request.message
-    )
-
-    return ChatResponse(
-        user_id=request.user_id,
-        conversation_id=request.conversation_id,
-        response=answer
-    )
 
 app.mount(
     "/ui",
