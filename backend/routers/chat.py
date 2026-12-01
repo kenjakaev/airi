@@ -29,7 +29,7 @@ async def send_message(
     body: ChatRequest,
     service: Annotated[ChatService, Depends(get_chat_service)],
 ):
-    answer = service.process_message(
+    answer = await service.process_message(
         body.user_id, 
         body.conversation_id, 
         body.message

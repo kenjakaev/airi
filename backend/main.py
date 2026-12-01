@@ -4,7 +4,9 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+from httpx import AsyncClient
 
+from backend.llm import TIMEOUT, OllamaClient
 from backend.routers import chat
 from backend.services import ChatService
 
@@ -13,14 +15,13 @@ from backend.services import ChatService
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup logic
-    app.state.model = None
-    app.state.chat_service = ChatService()
+    async with AsyncClient(timeout=TIMEOUT) as client:
+        llm = OllamaClient(client=client,
+                           model="qwen3.5:4b",
+                           think=False)
+        app.state.chat_service = ChatService(llm)
 
-    yield
-
-    # Shutdown logic
-    app.state.model = None
-    app.state.chat_service = None
+        yield
 
 
 # Application instance
