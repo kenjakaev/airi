@@ -1,6 +1,8 @@
+import json
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
 
 from backend.dependencies import get_chat_service
 from backend.schemas import ChatRequest, ChatResponse
@@ -40,3 +42,19 @@ async def send_message(
         conversation_id=body.conversation_id,
         response=answer
     )
+
+
+@router.post("/stream")
+async def send_stream_message(
+    body: ChatRequest,
+    service: Annotated[ChatService, Depends(get_chat_service)],
+):
+    async def event_stream():
+        async for kind, line in service.process_stream_message(
+            body.user_id, 
+            body.conversation_id,
+            body.message
+        ):
+            yield json.dumps({"type": kind, "content": line}) + "\n"
+
+    return StreamingResponse(event_stream(), media_type="application/x-ndjson")
