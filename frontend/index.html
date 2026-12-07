@@ -4,30 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Airi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="chat">
-        <header class="chat-header">
-            <h1>Airi</h1>
-            <span>AI Companion</span>
+    <div class="app">
+        <header class="topbar">
+            <div class="who">
+                <div class="avatar" id="header-avatar">A</div>
+                <div>
+                    <h1>Airi</h1>
+                    <p>AI companion</p>
+                </div>
+            </div>
+
+            <div class="settings">
+                <button type="button" id="settings-button" class="ghost-button"
+                        aria-expanded="false" aria-controls="settings-panel">Settings</button>
+                <div id="settings-panel" class="panel" hidden>
+                    <label class="switch-row">
+                        <span>Show thinking</span>
+                        <input type="checkbox" id="show-thinking">
+                    </label>
+                </div>
+            </div>
         </header>
 
-        <section id="messages" class="messages"></section>
+        <main id="messages" class="messages" aria-live="polite">
+            <div id="empty" class="empty">
+                <h2>Say hi to Airi</h2>
+                <p>Ask anything, or just chat.</p>
+            </div>
+        </main>
 
-        <form id="chat-form" class="chat-form">
-            <input
-                id="message-input"
-                type="text"
-                placeholder="Write a message..."
-                autocomplete="off"
-                required
-            >
-            <button type="submit" id="send-button">Send</button>
+        <p id="status" class="status" role="alert"></p>
+
+        <form id="chat-form" class="composer">
+            <input id="message-input" type="text" placeholder="Write a message…"
+                   autocomplete="off" required>
+            <button type="submit" id="send-button" aria-label="Send message">↑</button>
         </form>
-
-        <p id="status" class="status"></p>
-    </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
