@@ -25,6 +25,7 @@ def test_process_message():
         "content": "Hello! I'm Airi.",
     }
 
+
 def test_conversation_history():
     service = ChatService()
 
@@ -36,6 +37,7 @@ def test_conversation_history():
     assert len(history) == 4
     assert history[0]["content"] == "Hello!"
     assert history[2]["content"] == "How are you?"
+
 
 def test_user_isolation():
     service = ChatService()

@@ -6,6 +6,7 @@ from httpx import AsyncClient, Timeout
 OLLAMA_URL = "http://localhost:11434/api/chat"
 TIMEOUT = Timeout(10.0, read=60.0)
 
+
 class OllamaClient:
     def __init__(self, client: AsyncClient, model: str, think: bool):
         self.client = client

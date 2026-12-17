@@ -36,3 +36,6 @@ datasets/
 *.pt
 *.pth
 *.ckpt
+
+# Databases
+*.db

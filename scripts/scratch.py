@@ -18,6 +18,7 @@ HEADERS = {
     "answer": "--- FINAL ANSWER ---",
 }
 
+
 async def stream_chat(client, messages, model=MODEL, think=True):
     payload = {
         "model": model,
@@ -63,7 +64,8 @@ async def stream_chat(client, messages, model=MODEL, think=True):
         yield "error", "Ollama took too long to respond."
     except HTTPError as e:
         yield "error", f"HTTP error: {e}"
-    
+
+
 async def main():
     messages = [{"role": "user", "content": "Hello!"}]
     async with AsyncClient(timeout=timeout) as client:
@@ -85,5 +87,6 @@ async def main():
                 current_kind = kind
 
             print(payload, end="", flush=True)
-            
+
+
 asyncio.run(main())
