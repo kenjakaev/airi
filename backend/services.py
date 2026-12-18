@@ -1,35 +1,42 @@
-from backend.llm import OllamaClient
+from collections.abc import AsyncIterator
+
+from backend.llm import LLMClient
 from backend.repositories import ConversationRepository
 
 
 class ChatService:
-    def __init__(self, llm: OllamaClient, repo: ConversationRepository):
-        self.conversations = {}
+    def __init__(self, llm: LLMClient, repo: ConversationRepository) -> None:
         self.llm = llm
         self.repo = repo
 
-    async def process_message(self, user_id, conversation_id, message):
+    async def _start_turn(
+        self, user_id: str, conversation_id: str, message: str
+    ) -> list[dict[str, str]]:
+        """Save the user's message and return the whole history in Ollama's format."""
         await self.repo.get_or_create(conversation_id, user_id)
         await self.repo.add_message(conversation_id, "user", message)
 
         messages = await self.repo.list_messages(conversation_id)
-        history = [{"role": m.role, "content": m.content} for m in messages]
+        return [{"role": m.role, "content": m.content} for m in messages]
+
+    async def process_message(
+        self, user_id: str, conversation_id: str, message: str
+    ) -> str:
+        history = await self._start_turn(user_id, conversation_id, message)
 
         answer = await self.llm.chat(history)
-        await self.repo.add_comment(conversation_id, "assistant", answer)
+        await self.repo.add_message(conversation_id, "assistant", answer)
         return answer
 
-    async def process_stream_message(self, user_id, conversation_id, message):
-        await self.repo.get_or_create(conversation_id, user_id)
-        await self.repo.add_message(conversation_id, "user", message)
+    async def process_stream_message(
+        self, user_id: str, conversation_id: str, message: str
+    ) -> AsyncIterator[tuple[str, str]]:
+        history = await self._start_turn(user_id, conversation_id, message)
 
-        messages = await self.repo.list_messages(conversation_id)
-        history = [{"role": m.role, "content": m.content} for m in messages]
-
-        parts = []
-        async for kind, line in self.llm.stream_chat(history):
+        parts: list[str] = []
+        async for kind, text in self.llm.stream_chat(history):
             if kind == "answer":
-                parts.append(line)
-            yield kind, line
+                parts.append(text)
+            yield kind, text
 
         await self.repo.add_message(conversation_id, "assistant", "".join(parts))
