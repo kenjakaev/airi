@@ -12,48 +12,59 @@
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </head>
 <body>
-    <div class="app">
-        <header class="topbar">
-            <div class="who">
-                <div class="orb" id="header-orb"></div>
-                <div>
-                    <h1>Airi</h1>
-                    <p class="presence"><span class="dot"></span><span id="presence-text">Online</span></p>
-                </div>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-head">
+                <button type="button" id="new-chat" class="new-chat">+ New chat</button>
             </div>
+            <nav id="chat-list" class="chat-list" aria-label="Chats"></nav>
+        </aside>
+        <div class="scrim" id="scrim" hidden></div>
 
-            <div class="settings">
-                <button type="button" id="settings-button" class="ghost-button"
-                        aria-expanded="false" aria-controls="settings-panel">Settings</button>
-                <div id="settings-panel" class="panel" hidden>
-                    <label class="switch-row">
-                        <span>Show thinking</span>
-                        <input type="checkbox" id="show-thinking">
-                    </label>
+        <div class="app">
+            <header class="topbar">
+                <div class="who">
+                    <button type="button" id="sidebar-toggle" class="ghost-button menu-button">Chats</button>
+                    <div class="orb" id="header-orb"></div>
+                    <div>
+                        <h1>Airi</h1>
+                        <p class="presence"><span class="dot"></span><span id="presence-text">Online</span></p>
+                    </div>
                 </div>
-            </div>
-        </header>
 
-        <main id="messages" class="messages" aria-live="polite">
-            <div id="empty" class="empty">
-                <div class="orb big"></div>
-                <h2 id="greeting">Hello!</h2>
-                <p>I'm Airi. Ask me anything, or just chat.</p>
-                <div class="chips">
-                    <button type="button" class="chip">Tell me something interesting</button>
-                    <button type="button" class="chip">Help me plan my day</button>
-                    <button type="button" class="chip">Cheer me up</button>
+                <div class="settings">
+                    <button type="button" id="settings-button" class="ghost-button"
+                            aria-expanded="false" aria-controls="settings-panel">Settings</button>
+                    <div id="settings-panel" class="panel" hidden>
+                        <label class="switch-row">
+                            <span>Show thinking</span>
+                            <input type="checkbox" id="show-thinking">
+                        </label>
+                    </div>
                 </div>
-            </div>
-        </main>
+            </header>
 
-        <p id="status" class="status" role="alert"></p>
+            <main id="messages" class="messages" aria-live="polite">
+                <div id="empty" class="empty">
+                    <div class="orb big"></div>
+                    <h2 id="greeting">Hello!</h2>
+                    <p>I'm Airi. Ask me anything, or just chat.</p>
+                    <div class="chips">
+                        <button type="button" class="chip">Tell me something interesting</button>
+                        <button type="button" class="chip">Help me plan my day</button>
+                        <button type="button" class="chip">Cheer me up</button>
+                    </div>
+                </div>
+            </main>
 
-        <form id="chat-form" class="composer">
-            <textarea id="message-input" rows="1" placeholder="Write a message…"
-                      autocomplete="off" required></textarea>
-            <button type="submit" id="send-button" aria-label="Send message">↑</button>
-        </form>
+            <p id="status" class="status" role="alert"></p>
+
+            <form id="chat-form" class="composer">
+                <textarea id="message-input" rows="1" placeholder="Write a message…"
+                          autocomplete="off" required></textarea>
+                <button type="submit" id="send-button" aria-label="Send message">↑</button>
+            </form>
+        </div>
     </div>
 
     <script src="script.js"></script>
