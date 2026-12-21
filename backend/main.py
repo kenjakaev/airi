@@ -2,7 +2,8 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from httpx import AsyncClient
 
@@ -11,8 +12,8 @@ from backend.database import create_engine, create_session_factory
 from backend.llm import TIMEOUT, LLMClient, OllamaClient
 from backend.models import Base
 from backend.repositories import ConversationRepository
-from backend.routers import chat
-from backend.services import ChatService
+from backend.routers import chat, chats
+from backend.services import ChatNotFoundError, ChatService
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -56,6 +57,12 @@ def create_app(
         lifespan=lifespan,
     )
     app.include_router(chat.router)
+    app.include_router(chats.router)
+
+    @app.exception_handler(ChatNotFoundError)
+    async def chat_not_found(request: Request, exc: ChatNotFoundError):
+        # 404 both for "no such chat" and "not your chat": don't reveal which
+        return JSONResponse(status_code=404, content={"detail": "Chat not found"})
 
     @app.get("/")
     async def root():
