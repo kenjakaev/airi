@@ -6,17 +6,19 @@
     <title>Airi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </head>
 <body>
     <div class="app">
         <header class="topbar">
             <div class="who">
-                <div class="avatar" id="header-avatar">A</div>
+                <div class="orb" id="header-orb"></div>
                 <div>
                     <h1>Airi</h1>
-                    <p>AI companion</p>
+                    <p class="presence"><span class="dot"></span><span id="presence-text">Online</span></p>
                 </div>
             </div>
 
@@ -34,16 +36,22 @@
 
         <main id="messages" class="messages" aria-live="polite">
             <div id="empty" class="empty">
-                <h2>Say hi to Airi</h2>
-                <p>Ask anything, or just chat.</p>
+                <div class="orb big"></div>
+                <h2 id="greeting">Hello!</h2>
+                <p>I'm Airi. Ask me anything, or just chat.</p>
+                <div class="chips">
+                    <button type="button" class="chip">Tell me something interesting</button>
+                    <button type="button" class="chip">Help me plan my day</button>
+                    <button type="button" class="chip">Cheer me up</button>
+                </div>
             </div>
         </main>
 
         <p id="status" class="status" role="alert"></p>
 
         <form id="chat-form" class="composer">
-            <input id="message-input" type="text" placeholder="Write a message…"
-                   autocomplete="off" required>
+            <textarea id="message-input" rows="1" placeholder="Write a message…"
+                      autocomplete="off" required></textarea>
             <button type="submit" id="send-button" aria-label="Send message">↑</button>
         </form>
     </div>
